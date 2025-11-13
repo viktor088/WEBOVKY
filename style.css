@@ -1,0 +1,176 @@
+/* style.css - tmavý design s postranními bannery */
+:root{
+  --bg:#0b0f13;
+  --card:#0f1720;
+  --accent:#1fb6ff;
+  --accent-2:#7c3aed;
+  --muted:#9aa6b2;
+  --glass: rgba(255,255,255,0.03);
+  --radius:12px;
+  --maxw:980px;
+  --pad:24px;
+  --banner-w:160px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background:linear-gradient(180deg,#071018 0%, #0b0f13 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+  padding:40px 20px;
+}
+
+/* fixed side banners */
+.banner-left, .banner-right{
+  position:fixed;
+  top:0;
+  width:var(--banner-w);
+  height:100vh;
+  background-size:cover;
+  background-position:center;
+  filter:contrast(1.05) saturate(1.1);
+  z-index:0;
+  display:block;
+}
+.banner-left{left:0; background-image:url('https://images.unsplash.com/photo-1559526324-593bc073d938?auto=format&fit=crop&w=400&q=80'); box-shadow: inset 20px 0 60px rgba(0,0,0,0.6);}
+.banner-right{right:0; background-image:url('https://images.unsplash.com/photo-1549187774-b4a9f3d3e9b0?auto=format&fit=crop&w=400&q=80'); box-shadow: inset -20px 0 60px rgba(0,0,0,0.6);}
+
+/* central container */
+.container{
+  max-width:var(--maxw);
+  margin:0 auto;
+  position:relative;
+  z-index:2;
+  padding:var(--pad);
+}
+
+/* card / sheet */
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:0 6px 30px rgba(2,6,23,0.6);
+}
+
+/* header */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-decoration:none;
+  color:inherit;
+}
+.logo{
+  width:56px;
+  height:56px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  color:#02121b;
+  font-size:20px;
+  box-shadow:0 6px 22px rgba(30,50,80,0.4);
+}
+.header-info{font-size:14px;color:var(--muted)}
+nav.mainnav a{
+  color:var(--muted);
+  text-decoration:none;
+  margin-left:12px;
+  padding:8px 10px;
+  border-radius:8px;
+  font-weight:600;
+}
+nav.mainnav a:hover{color:var(--accent); background:rgba(127,214,255,0.03)}
+
+/* layout */
+.hero{
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+.main-col{flex:1; text-align:center}
+.side-col{width:280px}
+
+/* center content */
+.content-centered{
+  margin:0 auto;
+  text-align:center;
+}
+
+/* headings */
+h1{margin:0 0 6px 0; font-size:28px; letter-spacing:0.2px; color: #f0f8ff}
+h2{font-size:20px; color: #dff4ff}
+h3{font-size:16px; color: #cbeeff}
+
+/* images */
+.responsive{
+  width:100%;
+  height:auto;
+  border-radius:8px;
+  display:block;
+  margin:12px 0;
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+/* three buttons (pododkazy) */
+.pod-links{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin:18px 0;
+  flex-wrap:wrap;
+}
+.pod-links a{
+  padding:12px 16px;
+  border-radius:10px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:700;
+  min-width:150px;
+  text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.5);
+}
+.pod-links a:hover{transform:translateY(-4px); transition:0.18s; color:#bff1ff}
+
+/* lists */
+ul.features{list-style:none;padding:0; max-width:760px;margin:0 auto;text-align:left}
+ul.features li{padding:10px 8px;border-bottom:1px dashed rgba(255,255,255,0.03); color:var(--muted)}
+
+/* footer */
+.footer{
+  margin-top:26px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  padding:18px 6px;
+}
+
+/* small screens */
+@media (max-width:1000px){
+  .banner-left, .banner-right{display:none}
+  body{padding:20px}
+  .side-col{display:none}
+}
+@media (max-width:600px){
+  h1{font-size:22px}
+  .pod-links a{min-width:120px;padding:10px}
+}
